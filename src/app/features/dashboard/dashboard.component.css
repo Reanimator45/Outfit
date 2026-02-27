@@ -1,154 +1,240 @@
+/* =====================================
+   VARIABLES GLOBALES
+===================================== */
+
 :host{
   display:block;
   min-height:100vh;
-  background:#000;
+  background:#0a0a0f;
   color:white;
   font-family:system-ui;
 }
 
-/* =========================
-   CONTENEDOR
-========================= */
+/* Paleta casino tech */
+:host{
+  --bg-main:#0a0a0f;
+  --bg-soft:#14141c;
+  --gold:#d4af37;
+  --accent-green:#00ff88;
+  --danger:#ff004c;
+}
+
+/* =====================================
+   FONDO ATMOSFÉRICO SUTIL
+===================================== */
+
+:host::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(212,175,55,.05), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(0,255,136,.04), transparent 40%);
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+===================================== */
+
 .casino{
   max-width:1100px;
   margin:auto;
-  padding:40px;
+  padding:50px 40px;
   text-align:center;
 }
 
-/* =========================
-   SELECTOR RULETA
-========================= */
+/* =====================================
+   TITULO ESTILO CASINO
+===================================== */
+
+h1, h2{
+  font-weight:600;
+  letter-spacing:1px;
+  color:var(--gold);
+  text-shadow:0 0 12px rgba(212,175,55,.5);
+}
+
+/* =====================================
+   SELECTOR RULETAS
+===================================== */
+
 .wheel-select{
   display:flex;
   justify-content:center;
-  gap:14px;
-  margin-bottom:20px;
+  gap:16px;
+  margin-bottom:25px;
 }
 
 .wheel-select button{
-  padding:10px 18px;
-  border-radius:12px;
-  border:1px solid #333;
-  background:#111;
+  padding:12px 22px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.08);
+  background:var(--bg-soft);
   color:white;
   cursor:pointer;
-  transition:.2s;
+  transition:all .25s ease;
+  box-shadow:
+    inset 0 0 15px rgba(255,255,255,.03),
+    0 8px 20px rgba(0,0,0,.5);
+}
+
+.wheel-select button:hover{
+  transform:translateY(-3px);
+  background:#1b1b25;
 }
 
 .wheel-select button.active{
-  background:gold;
+  background:var(--gold);
   color:black;
-  box-shadow:0 0 12px gold;
+  box-shadow:
+    0 0 20px var(--gold),
+    0 8px 20px rgba(0,0,0,.6);
 }
 
-/* =========================
+/* =====================================
    ACCIONES
-========================= */
+===================================== */
+
 .actions{
   display:flex;
   justify-content:center;
-  gap:14px;
-  margin-bottom:20px;
+  gap:16px;
+  margin-bottom:25px;
 }
 
+/* Botones generales */
 button{
-  padding:10px 18px;
-  border-radius:12px;
-  border:none;
-  background:#222;
+  padding:12px 22px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.08);
+  background:var(--bg-soft);
   color:white;
   cursor:pointer;
-  transition:.2s;
+  transition:all .25s ease;
+  box-shadow:
+    inset 0 0 15px rgba(255,255,255,.03),
+    0 8px 20px rgba(0,0,0,.5);
 }
 
 button:hover{
-  transform:translateY(-2px);
-  background:#333;
+  transform:translateY(-3px);
+  background:#1b1b25;
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.6);
+}
+
+button:active{
+  transform:translateY(0) scale(.97);
 }
 
 .spin{
-  background:gold;
+  background:linear-gradient(135deg,#d4af37,#f5d76e);
   color:black;
   font-weight:bold;
+  box-shadow:0 0 20px rgba(212,175,55,.6);
 }
 
-/* =========================
-   LISTA ESTILOS
-========================= */
+/* =====================================
+   LISTA DE ESTILOS
+===================================== */
+
 .style-list{
-  margin:20px auto;
-  max-width:420px;
-  background:#0c0c0c;
-  padding:20px;
-  border-radius:16px;
-  box-shadow:0 0 20px rgba(0,0,0,.6);
+  margin:25px auto;
+  max-width:460px;
+  background:var(--bg-soft);
+  padding:25px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:
+    inset 0 0 30px rgba(255,255,255,.02),
+    0 20px 40px rgba(0,0,0,.7);
 }
 
 .style-item{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:10px;
-  border-bottom:1px solid #1f1f1f;
+  padding:12px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  transition:background .2s ease;
+}
+
+.style-item:hover{
+  background:rgba(255,255,255,.03);
 }
 
 .style-item:last-child{
   border-bottom:none;
 }
 
-/* =========================
+/* =====================================
    INPUT / ADD
-========================= */
+===================================== */
+
 .add-style{
   display:flex;
-  gap:10px;
-  margin-top:15px;
+  gap:12px;
+  margin-top:18px;
 }
 
 .add-style input{
   flex:1;
-  padding:10px 14px;
-  border-radius:10px;
-  border:1px solid #333;
+  padding:12px 16px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);
   background:#111;
   color:white;
+  transition:border .2s ease, box-shadow .2s ease;
 }
 
-/* =========================
+.add-style input:focus{
+  outline:none;
+  border:1px solid var(--gold);
+  box-shadow:0 0 10px rgba(212,175,55,.4);
+}
+
+/* =====================================
    ICON BUTTON
-========================= */
+===================================== */
+
 .icon-btn{
-  width:36px;
-  height:36px;
+  width:38px;
+  height:38px;
   border-radius:50%;
   display:flex;
   align-items:center;
   justify-content:center;
   background:#181818;
   font-size:18px;
+  transition:all .2s ease;
 }
 
 .icon-btn:hover{
   background:#252525;
   transform:scale(1.1);
+  box-shadow:0 0 12px rgba(255,255,255,.2);
 }
 
-/* =========================
-   TOAST
-========================= */
+/* =====================================
+   TOAST GLOBAL
+===================================== */
+
 .toast{
   position:fixed;
-  bottom:30px;
+  bottom:40px;
   left:50%;
   transform:translateX(-50%);
-  background:#111;
-  border:1px solid gold;
-  color:gold;
-  padding:14px 20px;
-  border-radius:12px;
-  box-shadow:0 0 20px rgba(255,215,0,.3);
-  z-index:999;
+  background:rgba(20,20,28,.95);
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:16px 26px;
+  border-radius:14px;
+  box-shadow:
+    0 0 20px rgba(212,175,55,.3),
+    0 15px 40px rgba(0,0,0,.6);
+  z-index:9999;
   animation:toastIn .3s ease;
 }
 

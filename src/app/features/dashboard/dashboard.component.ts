@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { trigger, transition, style, animate } from '@angular/animations';
 
 import { DbService } from '../../core/services/db.service';
 import { DecisionEngineService, Mode } from '../../core/services/decision-engine.service';
@@ -9,6 +10,7 @@ import { ChestViewComponent } from './components/chest-view/chest-view.component
 import { CouncilViewComponent } from './components/council-view/council-view.component';
 import { CardsViewComponent } from './components/cards-view/cards-view.component';
 import { SlotViewComponent } from './components/slot-view/slot-view.component';
+import { OracleViewComponent } from './components/oracle-view/oracle-view.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -19,10 +21,11 @@ import { SlotViewComponent } from './components/slot-view/slot-view.component';
     ChestViewComponent,
     CouncilViewComponent,
     CardsViewComponent,
-    SlotViewComponent
+    SlotViewComponent,
+    OracleViewComponent
   ],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.css'
+  styleUrl: './dashboard.component.css',
 })
 export class DashboardComponent {
 
@@ -38,6 +41,7 @@ export class DashboardComponent {
     public db: DbService,
     private decision: DecisionEngineService
   ) {}
+  
 
   /* =========================
      FLOW

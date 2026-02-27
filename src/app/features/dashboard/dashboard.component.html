@@ -69,6 +69,7 @@
 
     </div>
 
+  
     <!-- MÓDULOS -->
     <div class="view-container">
       <ng-container [ngSwitch]="mode()">
@@ -97,6 +98,11 @@
           *ngSwitchCase="'SLOT'"
           [options]="getOptions()">
         </app-slot-view>
+
+        <app-oracle-view
+          *ngSwitchCase="'ORACLE'"
+          [options]="getOptions()">
+        </app-oracle-view>
 
       </ng-container>
     </div>

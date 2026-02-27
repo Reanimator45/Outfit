@@ -1,0 +1,57 @@
+<div class="oracle-container">
+
+  <!-- PANTALLA IZQUIERDA -->
+  <div class="oracle-screen">
+
+    <div class="terminal">
+
+      <div class="terminal-header">
+        ● ● ●
+      </div>
+
+      <div class="terminal-body">
+        <div *ngFor="let line of logLines()">
+          {{line}}
+        </div>
+
+        <div class="cursor" *ngIf="phase() === 'working'">_</div>
+      </div>
+
+      <button
+        class="start-btn"
+        (click)="start()"
+        *ngIf="phase() === 'idle'"
+      >
+        ▶ INICIAR PROCESO
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- PERSONAJE DERECHA -->
+  <div class="oracle-character">
+    <img src="assets/judges/dog.png">
+    <div class="speech-bubble" *ngIf="characterMessage()as msg">
+        {{msg}}
+    </div>
+  </div>
+
+</div>
+
+<!-- REVEAL GLOBAL -->
+<div class="reveal-overlay" *ngIf="phase() === 'reveal'">
+
+  <div class="reveal-card">
+
+    <h2>OUTFIT SELECCIONADO</h2>
+
+  
+
+    <h1>{{winner()?.nombre}}</h1>
+
+    <button (click)="closeReveal()">CERRAR</button>
+
+  </div>
+
+</div>
